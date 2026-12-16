@@ -47,7 +47,7 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const c = colorMap[project.categoryColor] ?? colorMap.amber;
-  const isSoon = project.status === "soon";
+  const inProgress = project.status === "progress";
 
   const currentIndex = projects.findIndex((p) => p.id === project.id);
   const prev = projects[currentIndex - 1];
@@ -70,15 +70,17 @@ export default async function ProjectPage({
             <span className="text-white/15">/</span>
             <span className="text-sm text-white/50 truncate">{project.title}</span>
           </div>
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-xs px-4 py-1.5 rounded-full border border-white/10 text-white/40 hover:border-white/25 hover:text-white transition-all flex-shrink-0 ml-4"
-          >
-            <GitFork size={12} />
-            GitHub
-          </a>
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-xs px-4 py-1.5 rounded-full border border-white/10 text-white/40 hover:border-white/25 hover:text-white transition-all flex-shrink-0 ml-4"
+            >
+              <GitFork size={12} />
+              GitHub
+            </a>
+          )}
         </div>
       </div>
 
@@ -90,14 +92,14 @@ export default async function ProjectPage({
             <span className={`text-xs px-3 py-1 rounded-full border ${c.bg} ${c.text} ${c.border}`}>
               {project.category}
             </span>
-            {isSoon ? (
+            {inProgress ? (
               <span className="text-xs px-2.5 py-1 rounded-full bg-blue-950/40 text-blue-400 border border-blue-800/40">
-                Coming Soon
+                In progress
               </span>
             ) : (
               <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-950/40 text-emerald-400 border border-emerald-800/40 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Live
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                Completed
               </span>
             )}
             <span className="text-xs px-2.5 py-1 rounded-full border border-white/10 text-white/30">
@@ -172,19 +174,13 @@ export default async function ProjectPage({
         {/* 03 — Outcome */}
         <CaseBlock
           number="03"
-          label="Outcome"
+          label="Result"
           ringColor={`${c.bg} ${c.border}`}
           numColor={c.text}
         >
-          {isSoon ? (
-            <p className="text-white/25 italic text-sm">
-              This project is in progress — check back soon for results.
-            </p>
-          ) : (
-            <p className="text-white/55 leading-relaxed text-sm md:text-base">
-              {project.outcome}
-            </p>
-          )}
+          <p className="text-white/55 leading-relaxed text-sm md:text-base">
+            {project.outcome}
+          </p>
         </CaseBlock>
 
       </div>
@@ -193,7 +189,7 @@ export default async function ProjectPage({
       <div className="bg-[#151515] border-t border-white/5">
         <div className="max-w-4xl mx-auto px-6 py-12">
           <p className="text-xs text-white/25 uppercase tracking-widest mb-7">
-            Data Pipeline
+            How it was built
           </p>
           <div className="flex flex-wrap items-center gap-2">
             {project.pipeline.map((step, i) => (

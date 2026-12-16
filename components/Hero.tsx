@@ -37,7 +37,7 @@ export default function Hero() {
             </p>
 
             <p className="text-white/45 text-base md:text-lg leading-relaxed max-w-xl mb-8">
-              I like hard problems — the kind where the data is messy, the requirements are unclear, and you have to figure it out anyway. I build pipelines and analytics systems that turn chaos into clarity.
+              {personal.tagline}
             </p>
 
             {/* Skill pills */}

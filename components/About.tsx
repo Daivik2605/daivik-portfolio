@@ -17,7 +17,7 @@ export default function About() {
             </p>
             <div className="flex items-center gap-2 text-sm text-white/30">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Currently open to Data Engineering and Data Analyst roles in Toronto or remote.
+              Currently open to Data Analyst roles in Toronto or remote.
             </div>
           </div>
 

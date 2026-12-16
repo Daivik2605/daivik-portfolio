@@ -11,7 +11,7 @@ export default function Contact() {
           <span className="text-[#EF9F27]">worth solving?</span>
         </h2>
         <p className="text-white/35 text-base max-w-md mx-auto mb-10">
-          Open to Data Engineering and Data Analyst roles in Toronto or remote. I respond within 24 hours.
+          Open to Data Analyst roles in Toronto or remote. I respond within 24 hours.
         </p>
 
         {/* Primary CTA */}
