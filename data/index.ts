@@ -1,165 +1,163 @@
+// Content mirrors "Data Analyst Resume.docx". Change the resume first, then this file.
 export const personal = {
   name: "Daivik Pelathur",
   title: "Data Analyst",
   location: "Toronto, ON",
+  workPermit: "Open Work Permit",
   email: "daivikpelathur.career@gmail.com",
-  phone: "+1 (647) 459-0245",
   linkedin: "https://linkedin.com/in/daivik-pelathur",
   github: "https://github.com/Daivik2605",
-  tagline: "I turn messy data into numbers people can trust, using SQL, Tableau, Power BI and Python.",
-  bio: "I'm a Data Analyst in Toronto. At O'land Stations I build Tableau dashboards that track event KPIs for senior leadership, and Python tools that save over 4 hours on every impact report. I care about getting the number right: I check my own work, and when I find a mistake I fix it and write down what changed.",
-  available: true,
+  summary: "Tableau Certified Data Analyst skilled in SQL (CTEs, window functions), Python and Power BI. As the only technical team member at O'land Stations in Toronto, I built 20+ reports and Tableau KPI dashboards for senior leadership, plus a self-serve Python tool that saves 4+ hours per impact report and catches calculation errors before they reach stakeholders. I've built 15+ Power BI dashboards and reconcile every visual against the source SQL.",
 };
 
-// The first 7 also appear in the hero.
 export const skills = [
-  "SQL",
-  "Tableau",
-  "Power BI",
-  "Python",
-  "Excel",
-  "PostgreSQL",
-  "pandas",
-  "DAX",
-  "Power Query",
-  "Git / GitHub",
+  { group: "SQL", items: "PostgreSQL, MySQL, CTEs, window functions (LAG, running totals, ranking), joins, aggregations" },
+  { group: "Visualization & BI", items: "Power BI, Tableau Certified (calculated fields, table calculations, maps, dashboards), Excel (pivot tables, lookups)" },
+  { group: "Programming", items: "Python (pandas, NumPy, requests), Streamlit, REST APIs, FastAPI" },
+  { group: "Analytics", items: "Data Cleaning, Data Validation, KPI Reporting, Time-Series Analysis, Requirements Gathering, Stakeholder Communication, Google Analytics, SEO, AEO" },
+  { group: "Tools", items: "Git/GitHub, VS Code, Claude, Cursor, Azure Databricks, Docker, BigQuery, Cloudflare Pages, HubSpot, monday.com" },
+];
+
+export const languages = "English: Fluent (CELPIP 10, Jan 2026) · French: Intermediate (TEF Canada in progress)";
+
+export const experience = [
+  {
+    role: "Data Analyst",
+    company: "O'land Stations",
+    location: "Toronto, Canada",
+    period: "March 2026 – Present",
+    bullets: [
+      "Analyzed station-level usage data in Excel across 20+ events to identify peak periods, station utilization and event-to-event differences, giving clients insights to plan future events.",
+      "Built 20+ client impact reports and internal Tableau dashboards tracking litres dispensed, plastic bottles avoided and CO₂ avoided.",
+      "Automated impact reporting in Python, cutting preparation from 4–5 hours to under 20 minutes, and built a self-serve tool for staff to generate metrics and charts.",
+      "Caught recurring AI-generated errors in dates, bottle counts and unit conversions, then built validation checks that flag unit mismatches, missing or negative readings and totals that don't reconcile.",
+      "Rebuilt the company website as a bilingual Next.js site, replacing Squarespace and Typeform to save nearly $1,000 a year, and linked its forms to HubSpot and monday.com to track every quote request.",
+      "Prototyped an LLM extraction pipeline using the Claude API to pull metrics from historical report PDFs, validate them against known formulas and load structured data into BigQuery.",
+    ],
+  },
+  {
+    role: "Data Analyst Intern (Work-Integrated Learning)",
+    company: "Lambton College",
+    location: "Toronto",
+    period: "Sept 2025 – Dec 2025",
+    bullets: [
+      "Analyzed 80,000 simulated e-commerce orders in Python and Power BI, and compared four ML models to forecast demand.",
+      "Delivered 12 weekly data and AI case studies for simulated clients, building Python analyses, ML models and Power BI dashboards.",
+    ],
+  },
+  {
+    role: "Packaged App Developer (Azure Databricks)",
+    company: "Accenture",
+    location: "India",
+    period: "November 2023 – May 2024",
+    bullets: [
+      "Completed Accenture's Azure Databricks training, building ETL pipelines in PySpark and Spark SQL to clean, join and aggregate data into query-ready tables.",
+      "Wrote SQL using CTEs, window functions and aggregations, and added data quality checks for row counts, nulls and duplicates.",
+    ],
+  },
+  {
+    role: "Data Analyst Intern",
+    company: "Sumeru Global Technologies",
+    location: "India",
+    period: "June – July 2022",
+    bullets: [
+      "Designed Power BI dashboards tracking project and employee KPIs for internal teams.",
+      "Analyzed internal project and HR data in Excel, cleaning it and using PivotTables and lookups to answer team questions.",
+    ],
+  },
+];
+
+export const certifications = [
+  { name: "Salesforce Certified Tableau Desktop Foundations", detail: "Credential ID: 8183259", date: "October 2026" },
+  { name: "Certified Entry Level Python Programmer", detail: "Python Institute", date: "July 2023" },
 ];
 
 export type Project = {
   id: string;
   title: string;
-  category: string;
-  categoryColor: "amber" | "green" | "blue" | "purple";
-  status: "completed" | "progress";
-  summary: string;
-  problem: string;
-  approach: string;
-  outcome: string;
-  metrics: { value: string; label: string }[];
   stack: string[];
-  pipeline: string[];
+  year: string;
+  bullets: string[];
   github?: string; // leave out when there is no public repo
-  role: string;
 };
 
-// Every number here must match the project's README or files, and the resume.
 export const projects: Project[] = [
   {
     id: "revenue-churn-dashboard",
-    title: "Customer Revenue & Churn Dashboard",
-    category: "Power BI · Dashboard",
-    categoryColor: "amber",
-    status: "completed",
-    summary: "Two Power BI dashboards showing where a software company's revenue is at risk and which clients need attention first. Built on a fictional 160-client dataset.",
-    problem: "Sales, customer success, support and product usage data sat in separate sheets with misspelled categories, numbers stored as text, duplicates and missing values. Leadership needed to see how much revenue was at risk, and why.",
-    approach: "Cleaned and joined the data in Power Query, logging each data issue and how I handled it. Contradictory records were flagged, and blanks were treated as unknown, not zero. Then wrote DAX measures for recurring revenue, churn, adoption and support, and built an Executive Overview for leadership and a Client Health page for customer success.",
-    outcome: "$1.58M of $7.65M in current annual recurring revenue (20.7%) was at risk, and 24 of the 29 churned clients left in the first ten months of 2026. App adoption fell from 61% for active clients to 49% for at-risk and 40% for churned. Onboarding had stalled for 28% of at-risk clients, against 3% of active ones. I recommended assigning account managers to the largest unassigned at-risk clients and contacting those with stalled onboarding first.",
-    metrics: [
-      { value: "$7.65M", label: "Current recurring revenue" },
-      { value: "20.7%", label: "Revenue at risk" },
-      { value: "160", label: "Clients analysed" },
+    title: "Client Health Dashboard",
+    stack: ["Power BI"],
+    year: "2026",
+    bullets: [
+      "Built a 2-page Power BI report showing where a SaaS company's revenue and churn risk sit, from 160 client records merged and cleaned in Power Query.",
+      "Wrote 31 DAX measures and 5 calculated columns, covering ARR at risk, churn rate, adoption and SLA compliance, plus dynamic titles and a field parameter to switch views by region, channel or plan.",
+      "Found that $1.58M (20.7%) of $7.65M in annual recurring revenue was at risk, and that 24 of 29 churned clients left in 2026.",
+      "Showed that onboarding had stalled for 59% of churned and 28% of at-risk clients versus 3% of active ones, and recommended prioritizing at-risk accounts with stalled onboarding.",
     ],
-    stack: ["Power BI", "DAX", "Power Query", "Excel"],
-    pipeline: ["Raw Excel", "Power Query Clean", "Data Issue Log", "DAX Measures", "Dashboards"],
-    role: "Case study",
-  },
-  {
-    id: "olist-ecommerce",
-    title: "E-commerce Sales Analysis (Olist)",
-    category: "SQL · Analysis",
-    categoryColor: "green",
-    status: "completed",
-    summary: "18 business questions answered in PostgreSQL on 99K Brazilian marketplace orders: revenue, repeat customers, delivery and sellers.",
-    problem: "What drives revenue on an online marketplace, do customers come back, and what makes them leave bad reviews?",
-    approach: "Built a PostgreSQL schema with primary and foreign keys across 9 related tables, then used CTEs, window functions, and cohort and RFM analysis. I later re-audited my own published work and fixed a join that inflated average order value by about 28% and a customer key that overstated repeat buyers. Every correction is documented in the README.",
-    outcome: "Delivered orders brought in R$15.42M, but only 3.0% of customers ever bought again. Late delivery hurts most: orders 8 or more days late average 1.7 stars, against 4.2 to 4.3 for on-time orders. Big spenders who haven't bought in about 11 months account for 40% of revenue, which makes them the natural target for a win-back campaign.",
-    metrics: [
-      { value: "R$15.42M", label: "Revenue analysed" },
-      { value: "3.0%", label: "Repeat customers" },
-      { value: "99K", label: "Orders" },
-    ],
-    stack: ["PostgreSQL", "SQL", "CTEs", "Window Functions"],
-    pipeline: ["Raw CSVs", "PostgreSQL Schema", "Validation Checks", "SQL Analysis", "Findings"],
-    github: "https://github.com/Daivik2605/Ecommerce-SQL-Analysis",
-    role: "Personal project",
   },
   {
     id: "superstore",
     title: "Superstore Sales & Profit Analysis",
-    category: "Tableau · SQL",
-    categoryColor: "blue",
-    status: "progress",
-    summary: "SQL analysis and Tableau charts showing where a US retailer makes and loses money. The final dashboards are in progress.",
-    problem: "The store sells $2.30M, but not all of those sales are profitable. Which states, regions and products lose money?",
-    approach: "Wrote 15 SQL analyses covering executive, regional and product views, rebuilt them as Tableau charts, and checked the chart numbers against the SQL results.",
-    outcome: "Ten US states ran at a combined loss of $98K, with Texas alone losing $25.7K. The Central region's margin (7.9%) was about half of the West's (14.9%), and Tables lost $17.7K. I'm now combining the charts into dashboards.",
-    metrics: [
-      { value: "$2.30M", label: "Sales analysed" },
-      { value: "10", label: "Loss-making states" },
-      { value: "15", label: "SQL analyses" },
+    stack: ["Tableau"],
+    year: "2026",
+    bullets: [
+      "Built 2 linked Tableau dashboards, an executive overview and a profit-leak analysis, on 9,994 US retail order lines ($2.3M in sales).",
+      "Found that order lines discounted above 20% were only 14% of lines but lost a net $135K, while the remaining lines earned a 21.8% margin.",
+      "Furniture sales grew 37% from 2023 to 2026 while its profit fell 45%, a decline hidden by the company's 89% overall profit growth.",
+      "Created 12 calculated fields, 2 parameters and 7 actions, so users can set a discount cap, click any year, state or category to filter, and compare years side by side.",
     ],
-    stack: ["Tableau", "PostgreSQL", "SQL", "LOD Expressions"],
-    pipeline: ["Sales Data", "SQL Analysis", "Tableau Charts", "Check vs SQL", "Dashboards"],
     github: "https://github.com/Daivik2605/superstore-sql-tableau-analysis",
-    role: "Personal project",
-  },
-  {
-    id: "stock-explorer",
-    title: "Stock Explorer: Market Data & Risk App",
-    category: "Python · App",
-    categoryColor: "purple",
-    status: "completed",
-    summary: "A Streamlit app that turns US stock data into return, volatility and drawdown metrics with interactive charts.",
-    problem: "A price chart alone doesn't show how risky a stock has been. I wanted return and risk side by side for any US ticker.",
-    approach: "Started from an official Polygon.io tutorial, then extended it: pandas and NumPy calculate total return, yearly growth (CAGR), volatility, maximum drawdown and 50/200-day moving averages from the market data API.",
-    outcome: "A working app with company, quote and historical views. Along the way I fixed a flaw that showed the user's API key in error messages, replaced raw error traces with clear messages, and pinned package versions after a conflict crashed fresh installs.",
-    metrics: [
-      { value: "3", label: "Views" },
-      { value: "CAGR", label: "Yearly growth" },
-      { value: "Drawdown", label: "Worst fall from peak" },
-    ],
-    stack: ["Python", "pandas", "Streamlit", "REST API", "NumPy"],
-    pipeline: ["Market Data API", "pandas Clean", "Risk Metrics", "Interactive Charts"],
-    github: "https://github.com/Daivik2605/Polygon-StockApp",
-    role: "Personal project",
   },
   {
     id: "aequitas-fin",
-    title: "Aequitas-Fin: Financial Report Q&A",
-    category: "Python · AI",
-    categoryColor: "green",
-    status: "progress",
-    summary: "A prototype that answers plain-English questions about CIBC's FY2024 financial reports and retrieves the source file and page.",
-    problem: "Key figures are buried in long PDF reports, and simple text extraction often separates a number from its row label.",
-    approach: "Compared 4 ways of reading the PDFs on 8 known financial figures before choosing one, then stored the text in a vector database so questions can be matched to the right passages.",
-    outcome: "Layout-aware parsing kept 7 of 8 figures linked to their row labels, against 4 of 8 for fast text extraction. Next step: measuring answer accuracy on a hand-built question set.",
-    metrics: [
-      { value: "7 of 8", label: "Figures kept intact" },
-      { value: "4 of 8", label: "With fast extraction" },
-      { value: "5", label: "CIBC reports" },
+    title: "Aequitas-Fin: Financial Report Q&A Tool",
+    stack: ["Python", "Qdrant", "LLMs"],
+    year: "2026",
+    bullets: [
+      "Building a retrieval-augmented generation (RAG) prototype that answers plain-English questions about CIBC's FY2024 financial reports with source citations; benchmarked 4 PDF parsing setups on 8 known figures and chose the one that kept 7 of 8 values correctly linked.",
     ],
-    stack: ["Python", "LangGraph", "Qdrant", "Ollama"],
-    pipeline: ["PDF Reports", "Layout Parsing", "Embeddings", "Vector Search", "Answer"],
     github: "https://github.com/Daivik2605/Aequitas-Fin",
-    role: "Personal project",
+  },
+  {
+    id: "olist-ecommerce",
+    title: "E-commerce Sales Analysis (Olist)",
+    stack: ["SQL"],
+    year: "2025",
+    bullets: [
+      "Built a PostgreSQL schema with primary/foreign keys, cleaning and validation scripts for 99K orders across 9 related tables, and answered 18 business questions using CTEs, window functions (LAG, LEAD, NTILE, DENSE_RANK) and cohort/RFM analysis.",
+      "Found R$15.42M in revenue from 96,469 delivered orders (average order value R$159.86) and showed that only 3.0% of customers ever buy again, driving 5.6% of revenue; 8+-day late deliveries average 1.7 stars vs about 4.2–4.3 for on-time.",
+      "Re-audited my own published analysis and fixed a join fan-out that inflated AOV by ~28%, a customer-key error that overstated repeat buyers 3×, and a currency error; documented every correction publicly.",
+    ],
+    github: "https://github.com/Daivik2605/Ecommerce-SQL-Analysis",
+  },
+  {
+    id: "stock-explorer",
+    title: "Stock Explorer: Market Data & Risk Analytics App",
+    stack: ["Python", "pandas", "NumPy", "Streamlit", "REST APIs"],
+    year: "2025",
+    bullets: [
+      "Built a Streamlit app in Python that pulls company, quote and daily price data from the Massive (Polygon.io) REST API and uses pandas and NumPy to calculate total return, CAGR, annualised volatility, max drawdown and 50/200-day moving averages, with interactive price and drawdown charts.",
+      "Found and fixed a security flaw that exposed the user's API key on screen in error messages: moved authentication into request headers and built one error handler that maps API failures (401/403/404/429) to clear user-facing messages while logging details only on the server side.",
+      "Diagnosed a crash on fresh installs caused by unpinned dependencies (a NumPy and pyarrow version conflict), pinned exact package versions so installs are reproducible, and migrated financials from a retired endpoint to the new income-statements API.",
+    ],
+    github: "https://github.com/Daivik2605/Polygon-StockApp",
   },
 ];
 
 export const education = [
   {
-    degree: "Graduate Certificate in AI & Machine Learning",
+    degree: "Post Graduate Diploma, Artificial Intelligence and Machine Learning",
     school: "Lambton College",
-    location: "Toronto, ON",
-    period: "2024 – 2025",
+    location: "Toronto",
+    period: "2024 – 2026",
     gpa: "3.25 / 4.0",
     color: "amber",
   },
   {
-    degree: "BTech in Computer Science Engineering",
-    school: "SRM Institute of Science and Technology",
+    degree: "B.Tech, Computer Science Engineering Specialization in Big Data Analytics",
+    school: "SRM University",
     location: "India",
     period: "2019 – 2023",
-    gpa: "8.97 / 10.0",
+    gpa: "8.97 / 10",
     color: "blue",
   },
 ];

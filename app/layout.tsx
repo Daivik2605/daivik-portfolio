@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Daivik Pelathur — Data Analyst",
-  description: "Data Analyst in Toronto working with SQL, Tableau, Power BI and Python.",
+  description: "Tableau Certified Data Analyst in Toronto working with SQL, Python and Power BI.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

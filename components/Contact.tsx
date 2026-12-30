@@ -5,14 +5,7 @@ export default function Contact() {
   return (
     <section id="contact" className="py-24 bg-[#151515] border-t-2 border-[#EF9F27]">
       <div className="max-w-6xl mx-auto px-6 text-center">
-        <p className="text-xs text-white/30 uppercase tracking-widest mb-4">Let's work together</p>
-        <h2 className="font-['Syne'] text-4xl md:text-6xl font-bold text-white mb-6">
-          Got a problem<br />
-          <span className="text-[#EF9F27]">worth solving?</span>
-        </h2>
-        <p className="text-white/35 text-base max-w-md mx-auto mb-10">
-          Open to Data Analyst roles in Toronto or remote. I respond within 24 hours.
-        </p>
+        <h2 className="font-['Syne'] text-4xl md:text-6xl font-bold text-white mb-10">Contact</h2>
 
         {/* Primary CTA */}
         <a

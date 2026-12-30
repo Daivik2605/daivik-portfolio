@@ -13,7 +13,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const links = ["Projects", "About", "Education", "Contact"];
+  const links = ["Experience", "Projects", "Certifications", "Skills", "Education", "Contact"];
 
   return (
     <nav

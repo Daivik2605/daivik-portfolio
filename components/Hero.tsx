@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { personal, skills } from "@/data";
+import { personal } from "@/data";
 import { MapPin, ArrowDown } from "lucide-react";
 
 export default function Hero() {
@@ -25,7 +25,7 @@ export default function Hero() {
             {/* Status badge */}
             <div className="inline-flex items-center gap-2 mb-6">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-sm text-white/40">Open to work · {personal.location}</span>
+              <span className="text-sm text-white/40">{personal.location} · {personal.workPermit}</span>
             </div>
 
             <h1 className="font-['Syne'] text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.05] mb-4">
@@ -37,20 +37,8 @@ export default function Hero() {
             </p>
 
             <p className="text-white/45 text-base md:text-lg leading-relaxed max-w-xl mb-8">
-              {personal.tagline}
+              {personal.summary}
             </p>
-
-            {/* Skill pills */}
-            <div className="flex flex-wrap gap-2 mb-10 justify-center md:justify-start">
-              {skills.slice(0, 7).map((s) => (
-                <span
-                  key={s}
-                  className="text-xs px-3 py-1.5 rounded-full border border-white/10 text-white/50 hover:border-[#EF9F27]/40 hover:text-white/70 transition-all"
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
 
             {/* CTAs */}
             <div className="flex flex-wrap gap-3 justify-center md:justify-start">
@@ -65,6 +53,14 @@ export default function Hero() {
                 className="px-6 py-3 rounded-full border border-white/15 text-white/60 text-sm hover:border-white/30 hover:text-white transition-all"
               >
                 View projects
+              </a>
+              <a
+                href={personal.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 rounded-full border border-white/15 text-white/60 text-sm hover:border-white/30 hover:text-white transition-all"
+              >
+                GitHub
               </a>
             </div>
           </div>
@@ -90,7 +86,7 @@ export default function Hero() {
 
         {/* Scroll hint */}
         <div className="flex justify-center md:justify-start mt-16">
-          <a href="#projects" className="flex flex-col items-center gap-2 text-white/20 hover:text-white/40 transition-colors">
+          <a href="#experience" className="flex flex-col items-center gap-2 text-white/20 hover:text-white/40 transition-colors">
             <span className="text-xs tracking-widest uppercase">Scroll</span>
             <ArrowDown size={14} className="animate-bounce" />
           </a>
